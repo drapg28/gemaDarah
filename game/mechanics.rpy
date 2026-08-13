@@ -117,3 +117,63 @@ screen duel_reflex_ui():
         align (0.5, 0.6)
         text_size 50
         action Return("fast")
+
+label archive_door_puzzle:
+    "Segel darah tua berkilau samar di permukaan pintu—empat simbol, menunggu untuk 'diingat kembali'."
+    "{b}PERHATIKAN URUTAN KILAUAN, LALU ULANGI.{/b}"
+    call screen door_puzzle_ui
+    $ door_puzzle_result = _return
+
+    if door_puzzle_result == "success":
+        "Simbol-simbol itu menyala serempak, lalu pintu bergeser terbuka—seolah mengenali sesuatu dalam dirinya."
+    else:
+        "Ia salah mengulang urutan sekali—segel berkedip merah sesaat. Tapi di percobaan kedua, pintu akhirnya menyerah dan terbuka."
+    return
+
+screen door_puzzle_ui():
+    zorder 10
+    default door_pattern = [2, 4, 1, 3]
+    default phase = "showing"
+    default reveal_index = 0
+    default input_index = 0
+    default attempts = 0
+
+    on "show" action If(renpy.loadable("audio/sfx_blood_pulse_placeholder.ogg"), Play("sound", "audio/sfx_blood_pulse_placeholder.ogg"))
+
+    if phase == "showing":
+        timer 0.8 repeat True action [
+            SetScreenVariable("reveal_index", reveal_index + 1),
+            If(reveal_index + 1 < len(door_pattern), 
+               true=If(renpy.loadable("audio/sfx_blood_pulse_placeholder.ogg"), Play("sound", "audio/sfx_blood_pulse_placeholder.ogg")),
+               false=SetScreenVariable("phase", "input"))
+        ]
+
+    frame:
+        align (0.5, 0.3)
+        text ("Perhatikan urutannya..." if phase == "showing" else "Ulangi urutannya!") size 28
+
+    for i, num in enumerate(door_pattern):
+        $ is_highlighted = (phase == "showing" and i == reveal_index)
+        
+        textbutton str(num):
+            pos (300 + i * 150, 400)
+            text_size 60
+            text_color ("#ff3b3b" if is_highlighted else "#ffffff")
+            if phase == "input":
+                action If(num == door_pattern[input_index], 
+                    true=[
+                        SetScreenVariable("input_index", input_index + 1),
+                        If(input_index + 1 >= len(door_pattern), true=Return("success"))
+                    ], 
+                    false=[
+                        SetScreenVariable("attempts", attempts + 1),
+                        SetScreenVariable("input_index", 0),
+                        If(attempts + 1 >= 2, true=Return("failed"), false=[
+                            SetScreenVariable("phase", "showing"),
+                            SetScreenVariable("reveal_index", 0),
+                            If(renpy.loadable("audio/sfx_blood_pulse_placeholder.ogg"), Play("sound", "audio/sfx_blood_pulse_placeholder.ogg"))
+                        ])
+                    ]
+                )
+            else:
+                action NullAction()

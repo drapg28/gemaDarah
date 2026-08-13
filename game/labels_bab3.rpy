@@ -1,4 +1,8 @@
 label bab3:
+    "Memulai dummy test door puzzle..."
+    call archive_door_puzzle
+    "Dummy test selesai."
+
     scene bg archive
     with fade
 
