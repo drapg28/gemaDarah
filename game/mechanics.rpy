@@ -97,3 +97,23 @@ screen reach_hand_ui():
         action Return(hover_duration)
         hovered SetScreenVariable("is_hovering", True)
         unhovered Return(hover_duration)
+
+label duel_reflex_beat:
+    "Jarum-jarum darah melesat ke arah lehernya."
+    "{b}KLIK TOMBOL SECEPAT MUNGKIN!{/b}"
+    call screen duel_reflex_ui
+    $ duel_reflex_result = _return
+
+    if duel_reflex_result == "fast":
+        "Arion refleks melompat mundur setengah langkah—instingnya masih menyala."
+    else:
+        "Arion tidak sempat bergerak sama sekali. Ia hanya bisa menahan napas."
+    return
+
+screen duel_reflex_ui():
+    zorder 10
+    timer 1.2 action Return("slow")
+    textbutton "TAHAN!":
+        align (0.5, 0.6)
+        text_size 50
+        action Return("fast")

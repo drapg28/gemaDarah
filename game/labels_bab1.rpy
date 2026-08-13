@@ -17,13 +17,26 @@ label bab1:
     menu:
         "Serang langsung":
             $ trust -= 1
+            "Tanpa membuang waktu, Arion mencengkeram gagang pedangnya lebih erat."
+            "Bagi seorang pemburu, bicara dengan monster hanyalah membuang waktu."
+            ar "\"Mari kita selesaikan ini dengan cepat!\""
         "Coba bicara dulu":
             $ trust += 1
+            "Ada sesuatu dalam sikap Lyraelle yang menahan Arion."
+            "Ia tidak terlihat seperti monster haus darah dari cerita Ordo."
+            ar "\"Aku tidak ingin membunuh tanpa alasan. Siapa kau sebenarnya?\""
+            "Namun ketegangan terlalu pekat. Sebuah pergerakan kecil memicu insting purba di antara mereka."
         "Ancam tanpa menyerang":
             $ trust += 0
+            "Arion mengarahkan ujung pedangnya tepat ke arah dada Lyraelle, menahan langkahnya."
+            ar "\"Menyerahlah sekarang, atau kau akan hangus di bawah cahaya fajar!\""
+            "Lyraelle hanya terdiam, membuat tekanan di ruangan itu tak tertahankan."
 
     "Arion menyerang lebih dulu. Pedang peraknya membelah udara, namun Lyraelle menghilang—hanya sehelai kabut hitam tersisa."
     "Ia muncul kembali di belakangnya, dan dengan satu kibasan tangan, darah dari luka lama di lengan pemburu itu menari keluar dari kulitnya, mengeras menjadi jarum-jarum tipis yang melayang, siap menembus tenggorokannya."
+    
+    call duel_reflex_beat
+
     "Jarum-jarum itu berhenti sejengkal dari lehernya."
 
     ar "\"Kenapa kau berhenti?\" bisik Arion, suaranya pecah antara ngeri dan penasaran."
