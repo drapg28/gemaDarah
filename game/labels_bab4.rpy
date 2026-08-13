@@ -52,6 +52,8 @@ label bab4:
     ar "\"Kalau begitu tangkap juga saksi hidup ini!\""
     "Ia menoleh ke pintu utama, tempat Lyraelle melangkah masuk, menembus cahaya matahari musim semi yang jatuh warna-warni dari jendela kaca patri di atasnya."
 
+    call blood_thread_sequence
+
     "Kulitnya mulai terbakar di detik pertama—bukan seperti api yang membakar daging manusia, melainkan seribu jarum perak yang menusuk dari dalam."
     "Ia tidak berteriak."
     "Ia menggigit dalam-dalam bagian dalam pipinya sendiri, dan terus berjalan."
