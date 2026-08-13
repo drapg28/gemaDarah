@@ -48,6 +48,16 @@ label bab4:
     va "Lalu, lebih keras untuk jemaat: \"Saudara-saudara, pemuda ini telah dijangkiti racun vampir. Tangkap dia.\""
 
     "Penjaga bergerak."
+    
+    call multi_threat_interaction
+
+    if "left_guard" not in bab4_threats_handled:
+        "Seorang penjaga dari sisi kiri berhasil mendaratkan sabetan dangkal di lengan Arion."
+    if "vantor_magic" not in bab4_threats_handled:
+        "Sebuah percikan sihir Vantor meleset namun menyambar jubah mereka, membakarnya sedikit."
+    if "pull_lyraelle" not in bab4_threats_handled:
+        "Lyraelle terpaksa menggunakan sihir darahnya lebih awal untuk melindungi dirinya dari serbuan, membuat napasnya seketika berat."
+
     "Arion mengangkat gulungan tinggi-tinggi."
     ar "\"Kalau begitu tangkap juga saksi hidup ini!\""
     "Ia menoleh ke pintu utama, tempat Lyraelle melangkah masuk, menembus cahaya matahari musim semi yang jatuh warna-warni dari jendela kaca patri di atasnya."

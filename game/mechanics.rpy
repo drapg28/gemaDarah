@@ -197,3 +197,34 @@ screen archive_hotspots():
         textbutton "(Lanjutkan)" action Jump("bab3_archive_done") align (0.5, 0.8)
     else:
         text "Masih ada yang belum diperiksa..." size 18 color "#888888" align (0.5, 0.8)
+
+label multi_threat_interaction:
+    $ bab4_threats_handled = []
+    "{b}KEKACAUAN PECAH. TANGANI MAKSIMAL 2 ANCAMAN DALAM 4 DETIK!{/b}"
+    call screen multi_threat_ui
+    return
+
+screen multi_threat_ui():
+    zorder 10
+    
+    timer 4.0 action Return("timeout")
+
+    if len(bab4_threats_handled) >= 2:
+        timer 0.01 action Return("done")
+
+    frame:
+        align (0.5, 0.2)
+        text "Pilih tindakan cepat!" size 28
+
+    vbox:
+        align (0.5, 0.5)
+        spacing 20
+        
+        if "left_guard" not in bab4_threats_handled:
+            textbutton "Tahan penjaga kiri!" action AddToSet(bab4_threats_handled, "left_guard")
+            
+        if "vantor_magic" not in bab4_threats_handled:
+            textbutton "Tangkis sihir Vantor!" action AddToSet(bab4_threats_handled, "vantor_magic")
+            
+        if "pull_lyraelle" not in bab4_threats_handled:
+            textbutton "Tarik Lyraelle mundur!" action AddToSet(bab4_threats_handled, "pull_lyraelle")
