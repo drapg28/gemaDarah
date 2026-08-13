@@ -1,4 +1,4 @@
-﻿################################################################################
+################################################################################
 ## Initialization
 ################################################################################
 
@@ -1368,7 +1368,7 @@ style nvl_window:
     xfill True
     yfill True
 
-    background "gui/nvl.png"
+    background Solid("#000000cc")
     padding gui.nvl_borders.padding
 
 style nvl_entry:
@@ -1544,7 +1544,7 @@ style check_button:
 
 style nvl_window:
     variant "small"
-    background "gui/phone/nvl.png"
+    background Solid("#000000cc")
 
 style main_menu_frame:
     variant "small"
