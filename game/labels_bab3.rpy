@@ -1,10 +1,65 @@
 label bab3:
-    "Mencoba mekanik Blood Memory (Dummy Test)..."
+    scene bg archive
+    with fade
+
+    "Malam berikutnya, Arion menyelinap ke arsip terlarang markas Ordo."
+
+    "Arion membuka gulungan tua itu, dan tangannya menyentuh noda darah kering di sudut halaman."
+    
     call blood_memory(
-        "dummy_test",
-        "Ini adalah teks memori jika memilih untuk melihat lebih dekat.",
-        "Ini adalah teks memori jika memilih untuk membiarkan berlalu.",
-        "Akhirnya, semuanya kembali seperti semula."
+        "archive",
+        "Ia melihat sekilas—tangan Kaelen gemetar menandatangani laporan ritual, jauh sebelum malam robek langit.",
+        "Ia menahan diri—rasanya seperti melanggar privasi seseorang yang sudah lama tiada.",
+        "Apa pun yang ia lihat atau tidak lihat, satu hal tetap sama: nama itu, tertulis jelas, adalah namanya sendiri."
     )
-    "Test Blood Memory selesai."
+    $ memory_archive_seen = True
+
+    scene bg archive
+    with fade
+
+    "Di sana ia menemukan catatan asli Malam Pemurnian, dan daftar nama—tiga puluh tujuh nama, masing-masing dengan catatan:"
+    "\"Gema teridentifikasi. Dinetralisir sesuai protokol keheningan.\""
+
+    "Di halaman terakhir, dengan tinta yang masih basah:"
+    "{i}Arion Veskarth. Gema penuh kedua sejak angka 19. Status: dalam pengawasan. Rekomendasi: netralisasi setelah misi selesai.{/i}"
+
+    "Untuk sesaat, pikiran yang lebih gelap menyusup: bagaimana jika Lyraelle sendiri sudah tahu?"
+    "Bagaimana jika belas kasihannya malam itu bukan kelembutan, melainkan naluri seekor pemangsa yang mengenali buruan paling berharga yang pernah ada, dan sengaja membiarkannya hidup untuk alasan yang belum ia pahami?"
+
+    scene bg crypt
+    with fade
+
+    "Ia tetap berlari ke reruntuhan katedral malam itu—bukan sepenuhnya karena percaya, tapi karena tak punya tempat lain untuk pergi."
+
+    ar "\"Kau tahu,\" tuduhnya begitu sampai, sebelum sempat menjelaskan apa pun, \"kau tahu aku gema penuh sejak awal, dan kau membiarkanku hidup untuk apa? Supaya aku menjadi Kaelen yang baru untukmu?\""
+
+    "Lyraelle berdiri diam, terkejut oleh tuduhan itu lebih dari yang ingin ia akui."
+    ly "\"Jika aku tahu,\" katanya, suaranya tajam menahan amarah yang jarang ia tunjukkan, \"aku akan membunuhmu sendiri malam pertama kau turun ke sini—sebelum Ordo sempat melakukannya lebih dulu, supaya setidaknya kematianmu berarti sesuatu bagiku, bukan sekadar nomor lain di daftar mereka.\""
+
+    "Ketegasan itu, anehnya, lebih meyakinkan Arion daripada kelembutan mana pun."
+
+    "Ia menunjukkan gulungan itu, amarahnya belum reda, hanya berpindah arah—dari Lyraelle, kembali ke Ordo."
+    ar "\"Mereka mengirimku untuk membunuhmu,\" katanya, terengah, \"supaya mereka bisa membunuhku setelahnya tanpa ada saksi.\""
+
+    "Untuk pertama kalinya dalam sembilan abad, Lyraelle merasakan sesuatu selain duka menguasai dadanya: amarah yang telah lama membeku, kini mencair—tapi bersamanya, muncul pula ketakutan lama yang jauh lebih akrab."
+
+    "Ia melangkah mundur, bukan maju."
+    ly "\"Pergi,\" katanya tiba-tiba, suaranya kembali dingin. \"Pergi sekarang, sebelum aku mulai peduli lebih dari yang seharusnya. Aku sudah menguburkan tiga puluh tujuh wajah sepertimu. Aku tidak akan bertahan mengubur yang kedelapan puluh.\""
+
+    menu:
+        "Percaya Lyraelle":
+            $ trust += 1
+        "Kembali ke Ordo dulu":
+            $ trust += 0
+        "Coba kabur sendiri":
+            $ trust -= 1
+
+    ar "\"Kau tidak bisa terus mendorongku pergi setiap kali sesuatu mulai terasa nyata.\" Arion tidak mundur. \"Aku sudah melihat cukup banyak untuk tahu kau bukan cuma takut kehilanganku. Kau takut aku akan menyalahkanmu, seperti caramu menyalahkan dirimu sendiri.\""
+
+    "Lyraelle tidak menjawab segera."
+    "Untuk pertama kalinya, seseorang membaca ketakutannya dengan tepat, alih-alih menawarkan penghiburan kosong."
+
+    ly "\"Baiklah,\" katanya akhirnya, nyaris berbisik. \"Kalau begitu biar mereka yang datang mencari kita. Tapi aku tidak menjanjikan apa pun selain aku akan mencoba tetap di sini—alih-alih lari seperti biasanya.\""
+
+    $ arion_gema_status = "confronted"
     jump bab4
