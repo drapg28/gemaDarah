@@ -67,10 +67,17 @@ label bab3_archive_done:
     menu:
         "Percaya Lyraelle":
             $ trust += 1
+            "Bagi Arion, berlari dari Ordo berarti melepaskan satu-satunya identitas yang pernah ia kenal."
+            "Tapi menatap mata Lyraelle, ia menyadari bahwa Ordo tak pernah memberinya kehidupan, hanya menunggunya mati."
         "Kembali ke Ordo dulu":
             $ trust += 0
+            "Logika Arion berteriak untuk kembali dan menuntut penjelasan langsung dari para tetua."
+            "Tapi ia tahu, melangkah kembali ke markas Ordo saat ini sama dengan berjalan masuk ke peti matinya sendiri."
+            "Satu-satunya peluangnya bertahan hidup ada di ruangan ini."
         "Coba kabur sendiri":
             $ trust -= 1
+            "Ia bisa saja lari. Pergi sejauh mungkin dari Ordo dan dari sang Ratu Darah."
+            "Namun ke mana ia akan bersembunyi? Tanpa Lyraelle, ia hanyalah buronan buta tanpa perlindungan di dunia yang memburunya."
 
     ar "\"Kau tidak bisa terus mendorongku pergi setiap kali sesuatu mulai terasa nyata.\" Arion tidak mundur. \"Aku sudah melihat cukup banyak untuk tahu kau bukan cuma takut kehilanganku. Kau takut aku akan menyalahkanmu, seperti caramu menyalahkan dirimu sendiri.\""
 
