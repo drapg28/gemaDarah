@@ -35,6 +35,8 @@ label epilog:
     else:
         "Kepercayaan di antara mereka masih rapuh, diuji setiap kali salah satu melangkah mundur tanpa penjelasan."
 
+    call reach_hand_interaction
+
     "Apakah kepercayaan yang masih rapuh di antara mereka akan sempat menguat sebelum salah satu dari mereka kembali mendorong yang lain pergi—tak seorang pun, bahkan mereka berdua, benar-benar tahu."
 
     scene black

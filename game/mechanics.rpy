@@ -60,3 +60,40 @@ screen blood_sequence_ui():
                 pos (300 + i * 200, 400)
                 text_size 80
                 action Return("partial" if current_index > 0 else "failed")
+
+label reach_hand_interaction:
+    "Tangan Lyraelle terulur, menunggu."
+    "{b}ARAHKAN KURSOR KE TOMBOL DI BAWAH (TANPA DIKLIK) UNTUK MERAIHNYA.{/b}"
+    
+    call screen reach_hand_ui
+    $ reach_hold_duration = _return
+
+    if reach_hold_duration < 1.0:
+        "Ia meraihnya cepat—terlalu cepat, seolah takut kesempatan itu akan hilang jika ia ragu sedetik saja."
+    elif reach_hold_duration < 2.5:
+        "Ia meraih tangan Lyraelle."
+    else:
+        "Ia meraihnya perlahan, tangannya sempat berhenti di udara—bukan karena ragu pada Lyraelle, tapi ragu pada dirinya sendiri yang berani berharap lagi."
+    return
+
+screen reach_hand_ui():
+    zorder 10
+    default hover_duration = 0.0
+    default is_hovering = False
+
+    # Menggunakan timer sederhana tanpa dependensi modul python waktu
+    timer 0.1 repeat True action [
+        If(is_hovering, true=SetScreenVariable("hover_duration", hover_duration + 0.1)),
+        If(hover_duration >= 3.0, true=Return(3.0))
+    ]
+
+    frame:
+        align (0.5, 0.7)
+        text "Arahkan dan diamkan kursor ke tombol di bawah..." size 28
+
+    textbutton "TANGAN LYRAELLE":
+        align (0.5, 0.85)
+        text_size 50
+        action Return(hover_duration)
+        hovered SetScreenVariable("is_hovering", True)
+        unhovered Return(hover_duration)
