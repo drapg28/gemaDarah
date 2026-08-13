@@ -177,3 +177,23 @@ screen door_puzzle_ui():
                 )
             else:
                 action NullAction()
+
+default archive_hotspot_all = ["scroll", "notebook", "mirror"]
+
+screen archive_hotspots():
+    zorder 10
+    frame:
+        align (0.5, 0.2)
+        text "Periksa ruangan ini:" size 28
+
+    vbox:
+        align (0.5, 0.5)
+        spacing 20
+        textbutton "Gulungan ritual lama" action Jump("archive_hotspot_scroll") sensitive ("scroll" not in archive_hotspots_seen)
+        textbutton "Buku catatan Ordo" action Jump("archive_hotspot_notebook") sensitive ("notebook" not in archive_hotspots_seen)
+        textbutton "Cermin retak" action Jump("archive_hotspot_mirror") sensitive ("mirror" not in archive_hotspots_seen)
+
+    if set(archive_hotspot_all).issubset(set(archive_hotspots_seen)):
+        textbutton "(Lanjutkan)" action Jump("bab3_archive_done") align (0.5, 0.8)
+    else:
+        text "Masih ada yang belum diperiksa..." size 18 color "#888888" align (0.5, 0.8)
